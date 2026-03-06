@@ -1,36 +1,109 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Amber
 
-## Getting Started
+**Payment infrastructure for AI agents.**
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+## The Problem
+
+AI agents are getting smarter. They can research, analyze, and make decisions. But they can't pay for anything.
+
+The best data — market feeds, proprietary datasets, premium APIs — sits behind paywalls. When an agent hits a paywall, it stops. A human has to step in, pull out a credit card, and complete the transaction.
+
+This breaks the entire point of autonomous agents.
+
+## The Solution
+
+Amber gives agents their own wallets.
+
+You set a budget and spending rules. The agent decides when data is worth the cost, pays for it, and keeps working — all without human intervention.
+
+**How it works:**
+1. Agent encounters a paid API
+2. Agent evaluates if the data is worth the price
+3. If it's within policy → agent pays automatically
+4. If it exceeds limits → agent asks for approval
+5. Transaction settles on-chain in under a second
+
+## Who It's For
+
+- **AI agent developers** building autonomous systems that need to access paid services
+- **Data providers** who want to monetize APIs with pay-per-call pricing
+- **Enterprises** deploying agents that need controlled, auditable spending
+
+## Use Cases
+
+| Use Case | Example |
+|----------|---------|
+| **Research agents** | Agent pays for premium data feeds to compile market reports |
+| **Trading bots** | Bot purchases real-time signals before executing trades |
+| **Customer support** | Agent buys user context from third-party enrichment APIs |
+| **Content generation** | Agent pays for licensed images, fonts, or reference materials |
+
+## Key Features
+
+- **Programmable budgets** — Set per-request limits, daily caps, approved vendors
+- **Policy enforcement** — Agent operates within bounds you define
+- **Full transparency** — Every decision logged: cost evaluated, policy checked, transaction signed
+- **Fast settlement** — Transactions finalize on Base L2 in under a second
+- **No human bottleneck** — Agents pay autonomously when within policy
+
+## Project Structure
+
+```
+amber/
+├── app/                 # Next.js dashboard (where users manage budgets)
+├── packages/
+│   └── sdk/             # @amber/sdk - npm package for developers
+└── ...
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## For Agent Developers
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+Install the SDK and let your agents pay for APIs:
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+npm install @amber/sdk
+```
 
-## Learn More
+```typescript
+import { Amber } from '@amber/sdk';
 
-To learn more about Next.js, take a look at the following resources:
+const amber = new Amber({
+  apiKey: 'ak_...',  // Get from dashboard
+  budget: { perRequest: 5, daily: 100 }
+});
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+// Your agent can now pay for any API automatically
+const data = await amber.fetch('https://api.datavendor.com/market-data');
+```
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+See [packages/sdk/README.md](./packages/sdk/README.md) for full documentation.
 
-## Deploy on Vercel
+## Running the Dashboard
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```bash
+# Install dependencies
+npm install
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+# Set up environment variables
+cp .env.example .env.local
+# Add your NEXT_PUBLIC_PRIVY_APP_ID and SUPABASE credentials
+
+# Run the development server
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) to see the demo.
+
+## Stack
+
+- **SDK**: TypeScript, zero dependencies
+- **Dashboard**: Next.js, Tailwind CSS, shadcn/ui
+- **Auth**: Privy (wallet + social login)
+- **Database**: Supabase (PostgreSQL)
+- **Blockchain**: Base L2 (for fast, cheap settlement)
+
+---
+
+Built for a world where agents do the work and humans set the rules.
